@@ -1,0 +1,21 @@
+RewriteEngine On
+RewriteBase /
+
+# Убираем .php из URL
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+# Статья по id: /article/5 → article.php?id=5
+RewriteRule ^article/([0-9]+)$ article.php?id=$1 [L,QSA]
+
+# Блог: /blog → creative_blog.php
+RewriteRule ^blog$ creative_blog.php [L,QSA]
+
+# Пагинация: /blog/page/2 → creative_blog.php?page=2
+RewriteRule ^blog/page/([0-9]+)$ creative_blog.php?page=$1 [L,QSA]
+
+# Теги: /blog/tag/стресс → creative_blog.php?tag=стресс
+RewriteRule ^blog/tag/([^/]+)$ creative_blog.php?tag=$1 [L,QSA]
+
+# Теги с пагинацией: /blog/tag/стресс/page/2 → creative_blog.php?tag=стресс&page=2
+RewriteRule ^blog/tag/([^/]+)/page/([0-9]+)$ creative_blog.php?tag=$1&page=$2 [L,QSA]
